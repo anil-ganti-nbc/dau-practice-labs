@@ -1,13 +1,51 @@
+# dependencies
 node_modules/
+
+# build / dist / coverage
+build/
 dist/
+out/
 coverage/
-.DS_Store
-*.log
+
+# temp / cache
+tmp/
+temp/
+.cache/
+.turbo/
+.parcel-cache/
+.eslintcache
+*.tsbuildinfo
+
+# env and local secrets
 .env
 .env.*
+.dau-secrets.json
+*.pem
+*.key
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+
+# sandbox / preview junk
 .project_id
 .github_repo
-.dau-secrets.json
 .vercel/
 .tanstack/
+.grok/
 screenshots/
+
+# editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# logs
+*.log
