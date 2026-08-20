@@ -1,0 +1,23 @@
+{
+  "name": "dau-practice-labs",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Canonical contract for Dead Air University Practice Labs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/anil-ganti-nbc/dau-practice-labs.git"
+  },
+  "scripts": {
+    "test": "node scripts/run-tests.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.16.5",
+    "typescript": "^5.7.0",
+    "zod": "^4.4.0"
+  }
+}

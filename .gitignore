@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+*.log
+.env
+.env.*
+.project_id
+.github_repo
+.dau-secrets.json
+.vercel/
+.tanstack/
+screenshots/
