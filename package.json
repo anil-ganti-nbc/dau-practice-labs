@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Canonical contract for Dead Air University Practice Labs",
+  "description": "Canonical contract + adapters for the Dead Air University practice labs (?practice= transport)",
   "repository": {
     "type": "git",
     "url": "https://github.com/anil-ganti-nbc/dau-practice-labs.git"
@@ -19,5 +19,13 @@
     "@types/node": "^22.16.5",
     "typescript": "^5.7.0",
     "zod": "^4.4.0"
+  },
+  "license": "MIT",
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./src/practice-labs/index.ts"
   }
 }
