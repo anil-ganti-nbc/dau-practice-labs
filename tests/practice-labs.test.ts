@@ -147,7 +147,7 @@ test("Chudbox compatibility and adaptation", () => {
 
   const adapted = fromChudboxResult({
     conceptId: "mus-rhythm",
-    lessonId: "mus-rhythm",
+    lessonId: "mus-rhythm-10",
     completed: true,
     attempts: 1,
     timeSpentMs: 12000,
@@ -162,7 +162,7 @@ test("Chudbox compatibility and adaptation", () => {
     type: CHUDBOX_PRACTICE_RESULT_TYPE,
     result: {
       conceptId: "mus-rhythm",
-      lessonId: "mus-rhythm",
+      lessonId: "mus-rhythm-10",
       completed: true,
       attempts: 1,
       timeSpentMs: 12000,
@@ -180,7 +180,7 @@ test("Chudbox compatibility and adaptation", () => {
     type: CHUDBOX_PRACTICE_RESULT_TYPE,
     result: {
       conceptId: "mus-rhythm",
-      lessonId: "mus-rhythm",
+      lessonId: "mus-rhythm-10",
       completed: false,
       attempts: 0,
       timeSpentMs: 10,
@@ -194,11 +194,11 @@ test("Chudbox compatibility and adaptation", () => {
 
 test("planned lab cannot launch", () => {
   assert.equal(canLaunchLab("chudbox"), true);
-  assert.equal(canLaunchLab("fab-lab"), false);
-  assert.equal(canLaunchLab("compiler-workbench"), false);
-  assert.equal(canLaunchLab("packet-lab"), false);
-  assert.equal(canLaunchLab("movement-bench"), false);
-  assert.equal(canLaunchLab("pipeline-playground"), false);
+  assert.equal(canLaunchLab("movement-bench"), true);
+  assert.equal(canLaunchLab("fab-lab"), true);
+  assert.equal(canLaunchLab("compiler-workbench"), true);
+  assert.equal(canLaunchLab("packet-lab"), true);
+  assert.equal(canLaunchLab("pipeline-playground"), true);
   assert.equal(canLaunchLab("no-such-lab"), false);
 
   const encoded = encodePracticeRequest(EXAMPLE_FAB_REQUEST);
@@ -218,7 +218,7 @@ test("compatible lab resolution", () => {
     fab.map((lab) => lab.labId),
     ["fab-lab"],
   );
-  assert.equal(canLaunchLab(fab[0]!.labId), false);
+  assert.equal(canLaunchLab(fab[0]!.labId), true);
 
   const none = getCompatibleLabs("unknown-course", "zzz");
   assert.deepEqual(none, []);

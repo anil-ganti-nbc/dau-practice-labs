@@ -17,15 +17,34 @@ import {
   formatZodError,
   ok,
   versionGate,
+  type PracticeParseErr,
   type PracticeParseResult,
 } from "../contract/versions";
 
 export const CHUDBOX_LAB_ID = "chudbox";
 
 /**
- * Live Chudbox source was not available in this environment.
- * This adapter follows the published `?practice=` contract described by DAU.
+ * Chudbox validates `sourceApp` against the literal `"dau"` (see chudbox
+ * `src/lib/practice/schema.ts`). The DAU host may use its own long-form id,
+ * so the adapter translates at this boundary. Verified against live chudbox
+ * source plus the cross-repo conformance suite.
  */
+export const CHUDBOX_SOURCE_APP = "dau";
+
+/** Bounds enforced by chudbox's payload schema; pre-checked here for clear errors. */
+export const CHUDBOX_GOAL_MIN = 8;
+export const CHUDBOX_GOAL_MAX = 240;
+export const CHUDBOX_PATTERN_LENGTH_MIN = 4;
+export const CHUDBOX_PATTERN_LENGTH_MAX = 32;
+export const CHUDBOX_TEMPO_MIN = 80;
+export const CHUDBOX_TEMPO_MAX = 240;
+
+/**
+ * DAU id conventions chudbox enforces (see its DAU_INTEGRATION.md): concepts are
+ * `mus-*`/`dm-*`, lessons are `{conceptId}-{5|10|20|30}`.
+ */
+const DAU_CONCEPT_ID_RE = /^(mus|dm)-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const DAU_LESSON_ID_RE = /^(mus|dm)-[a-z0-9]+(?:-[a-z0-9]+)*-(5|10|20|30)$/;
 export const chudboxPracticePayloadSchema = z.object({
   schemaVersion: z.number(),
   sourceApp: z.string().min(1).optional(),
@@ -63,7 +82,7 @@ export function toChudboxPayload(request: PracticeRequest): ChudboxPracticePaylo
   const patternLength = numberParam(request.parameters, "patternLength");
   return {
     schemaVersion: request.schemaVersion,
-    sourceApp: request.sourceApp,
+    sourceApp: CHUDBOX_SOURCE_APP,
     conceptId: request.conceptId,
     lessonId: request.lessonId,
     practiceType: request.practiceType,
@@ -82,7 +101,7 @@ export function fromChudboxPayload(payload: ChudboxPracticePayload): PracticeReq
   if (payload.patternLength != null) parameters.patternLength = payload.patternLength;
   return {
     schemaVersion: PRACTICE_SCHEMA_VERSION,
-    sourceApp: payload.sourceApp ?? SOURCE_APP_DAU,
+    sourceApp: SOURCE_APP_DAU,
     labId: CHUDBOX_LAB_ID,
     conceptId: payload.conceptId,
     lessonId: payload.lessonId,
@@ -101,7 +120,58 @@ export function encodeChudboxPracticeQuery(input: unknown): PracticeParseResult<
   if (request.data.labId !== CHUDBOX_LAB_ID) {
     return err("invalid", `Chudbox adapter received labId ${request.data.labId}.`);
   }
+  const validationError = validateChudboxBounds(request.data);
+  if (validationError) return validationError;
   return ok(encodeJsonUrlSafe(toChudboxPayload(request.data)));
+}
+
+/**
+ * Pre-flight checks mirroring chudbox's published payload bounds so hosts get
+ * a precise error at launch time instead of a rejection inside the lab.
+ */
+export function validateChudboxBounds(request: PracticeRequest): PracticeParseErr | null {
+  if (!DAU_CONCEPT_ID_RE.test(request.conceptId)) {
+    return err("invalid", `Chudbox conceptId must be a mus-* or dm-* id, got ${request.conceptId}.`);
+  }
+  if (!DAU_LESSON_ID_RE.test(request.lessonId) || !request.lessonId.startsWith(`${request.conceptId}-`)) {
+    return err(
+      "invalid",
+      `Chudbox lessonId must be {conceptId}-{5|10|20|30}, got ${request.lessonId}.`,
+    );
+  }
+  if (!request.allowedTools || request.allowedTools.length === 0) {
+    return err("invalid", "Chudbox requires at least one allowedTools entry.");
+  }
+  const goal = request.goal.trim();
+  if (goal.length < CHUDBOX_GOAL_MIN || goal.length > CHUDBOX_GOAL_MAX) {
+    return err(
+      "invalid",
+      `Chudbox goal must be ${CHUDBOX_GOAL_MIN}-${CHUDBOX_GOAL_MAX} characters after trimming.`,
+    );
+  }
+  const patternLength = numberParam(request.parameters, "patternLength");
+  if (
+    patternLength != null &&
+    (!Number.isInteger(patternLength) ||
+      patternLength < CHUDBOX_PATTERN_LENGTH_MIN ||
+      patternLength > CHUDBOX_PATTERN_LENGTH_MAX)
+  ) {
+    return err(
+      "invalid",
+      `Chudbox patternLength must be an integer between ${CHUDBOX_PATTERN_LENGTH_MIN} and ${CHUDBOX_PATTERN_LENGTH_MAX}.`,
+    );
+  }
+  const tempo = numberParam(request.parameters, "tempo");
+  if (
+    tempo != null &&
+    (!Number.isInteger(tempo) || tempo < CHUDBOX_TEMPO_MIN || tempo > CHUDBOX_TEMPO_MAX)
+  ) {
+    return err(
+      "invalid",
+      `Chudbox tempo must be an integer between ${CHUDBOX_TEMPO_MIN} and ${CHUDBOX_TEMPO_MAX}.`,
+    );
+  }
+  return null;
 }
 
 export function decodeChudboxPracticeQuery(encoded: string): PracticeParseResult<PracticeRequest> {

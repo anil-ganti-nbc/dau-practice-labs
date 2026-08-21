@@ -1,7 +1,7 @@
 {
   "name": "dau-practice-labs",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "Canonical contract for Dead Air University Practice Labs",
   "repository": {
