@@ -88,12 +88,18 @@ export interface IncomingMessageOptions extends PracticeResultExpectation {
 export interface IncomingPracticeMessage {
   type: typeof DAU_PRACTICE_RESULT_TYPE | typeof CHUDBOX_PRACTICE_RESULT_TYPE;
   result: PracticeResult;
-  adaptedFrom?: "chudbox";
+  adaptedFrom?: "chudbox" | "handbook";
 }
 
-function checkOrigin(options: IncomingMessageOptions): PracticeParseResult<true> {
+function originsAreWildcard(allowed: string[] | "*"): boolean {
+  return allowed === "*" || (Array.isArray(allowed) && allowed.includes("*"));
+}
+
+export function checkOrigin(options: IncomingMessageOptions): PracticeParseResult<true> {
   if (!options.allowedOrigins) return ok(true);
-  if (options.allowedOrigins === "*") return ok(true);
+  if (originsAreWildcard(options.allowedOrigins)) {
+    return err("origin", "Wildcard origins are not allowed.");
+  }
   if (!options.origin) return err("origin", "Message origin is missing.");
   if (!options.allowedOrigins.includes(options.origin)) {
     return err("origin", `Message origin ${options.origin} is not allowed.`);

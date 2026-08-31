@@ -98,6 +98,18 @@ export const LABS: PracticeLab[] = [
     launchType: "none",
     schemaVersions: [1],
   },
+  {
+    labId: "clank-systems-handbook",
+    name: "Clank Systems Handbook",
+    description: "Frozen v0.1 incident investigation. External app; DAU records untrusted evidence only.",
+    status: "implemented-external",
+    supportedSubjects: [],
+    supportedCourseIds: [],
+    conceptPatterns: ["scheduler", "materialization-gap", "execution-liveness"],
+    capabilities: ["incident-investigation", "hypothesis-freeze"],
+    launchType: "external-url",
+    schemaVersions: [1],
+  },
 ];
 
 export const LAB_MAP: Record<string, PracticeLab> = Object.fromEntries(LABS.map((lab) => [lab.labId, lab]));

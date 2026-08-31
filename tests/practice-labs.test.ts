@@ -199,6 +199,7 @@ test("planned lab cannot launch", () => {
   assert.equal(canLaunchLab("packet-lab"), false);
   assert.equal(canLaunchLab("movement-bench"), false);
   assert.equal(canLaunchLab("pipeline-playground"), false);
+  assert.equal(canLaunchLab("clank-systems-handbook"), true);
   assert.equal(canLaunchLab("no-such-lab"), false);
 
   const encoded = encodePracticeRequest(EXAMPLE_FAB_REQUEST);
