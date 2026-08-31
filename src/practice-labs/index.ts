@@ -9,6 +9,7 @@ export {
   formatZodError,
   isSupportedSchemaVersion,
   ok,
+  type PracticeParseCode,
   type PracticeParseErr,
   type PracticeParseOk,
   type PracticeParseResult,
@@ -34,6 +35,7 @@ export {
 
 export {
   appendPracticeQuery,
+  checkOrigin,
   createPracticeResultMessage,
   decodeJsonUrlSafe,
   decodePracticeRequest,
@@ -67,4 +69,60 @@ export {
   type ChudboxPracticeResult,
 } from "./adapters/chudbox";
 
-export { EXAMPLE_CHUDBOX_REQUEST, EXAMPLE_CHUDBOX_RESULT, EXAMPLE_FAB_REQUEST } from "./fixtures";
+export {
+  HANDBOOK_EXERCISES,
+  HANDBOOK_EXERCISE_VERSION,
+  HANDBOOK_FIXTURE_PATH,
+  HANDBOOK_LAB_ID,
+  buildHandbookLaunchUrl,
+  createHandbookSession,
+  getHandbookExercise,
+  handbookLaunchSourceApp,
+  handbookOriginFromBase,
+  handbookPageUrl,
+  isHandbookLab,
+  type HandbookExercise,
+} from "./adapters/handbook";
+
+export {
+  DEFAULT_SESSION_TTL_MS,
+  PRACTICE_LEARNER_KEY,
+  PRACTICE_SESSION_KEY,
+  cancelPracticeSession,
+  createPracticeHost,
+  createPracticeSession,
+  expireOpenSessions,
+  getPracticeSession,
+  ingestPracticeMessage,
+  learnerKey,
+  loadPracticeSessions,
+  openSessionsForLab,
+  practiceSessionDoesNotTouchSrs,
+  setSessionLaunchUrl,
+  validateAllowedOrigins,
+  type CreatePracticeSessionInput,
+  type IngestedPracticeResult,
+  type PracticeHost,
+  type PracticeSession,
+  type PracticeSessionState,
+  type PracticeSessionStatus,
+} from "./session";
+
+export {
+  PRACTICE_EVIDENCE_KEY,
+  loadPracticeEvidence,
+  practiceEvidenceDoesNotTouchSrs,
+  recordPracticeEvidence,
+  type PracticeEvidenceRecord,
+  type PracticeEvidenceState,
+} from "./evidence";
+
+export { browserLocalKv, browserSessionKv, memoryKv, newId, type KvStore } from "./storage";
+
+export {
+  EXAMPLE_CHUDBOX_REQUEST,
+  EXAMPLE_CHUDBOX_RESULT,
+  EXAMPLE_FAB_REQUEST,
+  EXAMPLE_HANDBOOK_REQUEST,
+  EXAMPLE_HANDBOOK_RESULT,
+} from "./fixtures";

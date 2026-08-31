@@ -8,7 +8,17 @@ export const DAU_PRACTICE_RESULT_TYPE = "dau:practice-result";
 export const CHUDBOX_PRACTICE_RESULT_TYPE = "chudbox:practice-result";
 export const SOURCE_APP_DAU = "dead-air-university";
 
-export type PracticeParseCode = "malformed" | "unsupported-version" | "invalid" | "mismatch" | "origin";
+export type PracticeParseCode =
+  | "malformed"
+  | "unsupported-version"
+  | "invalid"
+  | "mismatch"
+  | "origin"
+  | "duplicate"
+  | "stale"
+  | "cancelled"
+  | "expired"
+  | "no-session";
 
 export type PracticeParseOk<T> = { ok: true; data: T };
 export type PracticeParseErr = { ok: false; code: PracticeParseCode; message: string };

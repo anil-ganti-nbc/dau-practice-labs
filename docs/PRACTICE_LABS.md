@@ -179,12 +179,25 @@ Do not change the core request or result schema for a new instrument.
 
 There is no recommendation engine.
 
+## Session layer (DAU-owned)
+
+The wire remains schemaVersion 1. Optional handshake fields (`sessionId`, `nonce`, `exerciseId`, `exerciseVersion`, `issuedAt`, `expiresAt`, `returnOrigin`) may appear on request and result. Frozen consumers can ignore them.
+
+DAU creates the session before launch and ingest:
+
+- origin allow-list is required; `"*"` is rejected
+- a thin result without `sessionId` binds to the unique open session for that `labId`
+- duplicate / cancelled / expired / stale-nonce results are rejected
+- evidence is stored separately from SRS (`dau-practice-evidence-v1`)
+- mastery fields on the result still fail schema validation
+
+Handbook v0.1 is a first-class adapter (`labId: clank-systems-handbook`). It does not echo session identity. DAU correlates the open session and still origin-checks `event.origin`.
+
 ## Deferred considerations
 
 Not implemented, on purpose:
 
 - practice evidence fields on DAU export v2
-- request correlation ids / nonces
 - iframe sandboxing and per-lab origin configuration UI
 - curriculum JSON in DAU that points at a Practice Lab
 - feeding practice results into SRS

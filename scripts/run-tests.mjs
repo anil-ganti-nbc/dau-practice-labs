@@ -12,6 +12,7 @@ const result = spawnSync(
     "./scripts/register-ts.mjs",
     "--test",
     "tests/practice-labs.test.ts",
+    "tests/handshake.test.ts",
   ],
   { cwd: root, stdio: "inherit", env: process.env },
 );
